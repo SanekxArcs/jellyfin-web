@@ -866,6 +866,15 @@ button::-moz-focus-inner {
     }
 }
 
+/* A card keeps the focus after it was clicked. Only show its buttons without hovering when it was focused with the
+   keyboard, otherwise the buttons of two cards are visible. */
+.card-hoverable:focus-within:not(:hover):not(:has(:focus-visible)) {
+    .cardOverlayContainer,
+    .cardOverlayButton-hover {
+        opacity: 0;
+    }
+}
+
 .cardOverlayContainer > .cardOverlayFab-primary {
     background-color: rgba(0, 0, 0, 0.7);
     font-size: 130%;
