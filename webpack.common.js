@@ -5,7 +5,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const { DefinePlugin, IgnorePlugin } = require('webpack');
+const { DefinePlugin, IgnorePlugin, NormalModuleReplacementPlugin } = require('webpack');
 const packageJson = require('./package.json');
 
 const Assets = [
@@ -103,6 +103,11 @@ const config = {
             resourceRegExp: /worker-bundle\.js$/,
             contextRegExp: /libarchive.js/
         }),
+        // Render MUI icons as Lucide icons
+        new NormalModuleReplacementPlugin(
+            /@mui[\\/]material[\\/](?:.+[\\/])?utils[\\/]createSvgIcon\.js$/,
+            path.resolve(__dirname, 'src/lib/lucide/createSvgIcon.js')
+        ),
         new ForkTsCheckerWebpackPlugin({
             typescript: {
                 configFile: path.resolve(__dirname, 'tsconfig.json')

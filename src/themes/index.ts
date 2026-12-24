@@ -6,6 +6,7 @@ import blueradiance from './blueradiance';
 import dark from './dark';
 import light from './light';
 import purplehaze from './purplehaze';
+import shadcn from './shadcn';
 import wmc from './wmc';
 
 /** The default theme containing all color scheme variants. */
@@ -23,6 +24,7 @@ const DEFAULT_THEME = createTheme({
         dark,
         light,
         purplehaze,
+        shadcn,
         wmc
     }
 });

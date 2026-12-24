@@ -1,0 +1,17 @@
+@use "./glyphs" as *;
+
+@font-face {
+    font-family: Lucide;
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("lucide-static/font/lucide.woff2") format("woff2"), url("lucide-static/font/lucide.woff") format("woff");
+}
+
+/* The class is repeated to win over the Material stylesheet, which can be loaded later. Icons without a Lucide
+   version fall back to the Material font. */
+.material-icons.material-icons {
+    font-family: Lucide, "Material Icons";
+
+    @include glyphs;
+}

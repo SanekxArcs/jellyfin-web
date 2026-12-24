@@ -6,6 +6,7 @@ declare module '@mui/material/styles' {
         appletv: true;
         blueradiance: true;
         purplehaze: true;
+        shadcn: true;
         wmc: true;
     }
 

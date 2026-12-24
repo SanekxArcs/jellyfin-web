@@ -1,0 +1,526 @@
+/* A dark theme inspired by shadcn/ui: neutral zinc colors, thin borders and soft corners. */
+@use "../_base/theme" with (
+    $background-default: #09090b,
+    $background-paper: #18181b,
+    $primary-main: #fafafa,
+    $primary-dark: #d4d4d8,
+    $primary-light: #fff,
+    $primary-hover: rgba(255, 255, 255, 0.12),
+    $primary-contrastText: #18181b,
+    $error-main: #dc2626,
+    $error-dark: #991b1b,
+    $error-light: #f87171,
+    $error-contrastText: #fafafa,
+    $text-primary: #fafafa,
+    $text-secondary: #a1a1aa,
+    $action-focus: rgba(255, 255, 255, 0.12),
+    $action-hover: rgba(255, 255, 255, 0.07),
+    $divider: rgba(255, 255, 255, 0.1),
+    $appBar-defaultBg: #09090b,
+    $appBar-transparentBg: rgba(9, 9, 11, 0.7),
+    $filledInput-bg: rgba(255, 255, 255, 0.045),
+    $filledInput-borderColor: rgba(255, 255, 255, 0.15),
+    $button-inheritContainedBg: #27272a,
+    $button-inheritContainedHoverBg: #3f3f46,
+    $snackbarContent-bg: #18181b,
+    $snackbarContent-color: #fafafa,
+    $card-borderRadius: 0.75rem
+);
+
+$foreground: #fafafa;
+$muted: #27272a;
+$border: rgba(255, 255, 255, 0.1);
+$input-border: rgba(255, 255, 255, 0.15);
+$ring: 0 0 0 3px rgba(161, 161, 170, 0.45);
+$popover-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+$radius: 0.5rem;
+$radius-lg: 0.75rem;
+$transition: 150ms ease;
+$font: "Inter Variable", "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+
+@mixin inter($subset, $range) {
+    @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url("@fontsource-variable/inter/files/inter-#{$subset}-wght-normal.woff2") format("woff2-variations");
+        unicode-range: $range;
+    }
+}
+
+@include inter("cyrillic-ext", (U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F));
+@include inter("cyrillic", (U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116));
+@include inter("latin-ext", (U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF));
+@include inter("latin", (U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD));
+
+/* Placeholder backgrounds of cards without an image */
+.defaultCardBackground1,
+.defaultCardBackground2,
+.defaultCardBackground3,
+.defaultCardBackground4,
+.defaultCardBackground5 {
+    background-color: $muted;
+}
+
+* {
+    scrollbar-color: #3f3f46 transparent;
+}
+
+[data-theme="shadcn"] {
+    font-family: $font;
+
+    /* Typography */
+    .MuiTypography-root,
+    .MuiButtonBase-root,
+    .MuiInputBase-root,
+    .MuiFormLabel-root,
+    .MuiFormHelperText-root,
+    .MuiListSubheader-root,
+    .MuiChip-root,
+    .MuiTooltip-tooltip,
+    .MuiAlert-root,
+    .MuiTableCell-root {
+        font-family: $font;
+    }
+
+    h1,
+    h2,
+    h3,
+    .sectionTitle {
+        color: $foreground;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .sectionTitle-cards {
+        font-size: 1.35rem;
+    }
+
+    /* App bar */
+    .MuiAppBar-root {
+        border-bottom: 1px solid transparent;
+        transition: background-color $transition, border-color $transition;
+    }
+
+    .MuiAvatar-colorDefault {
+        border: 1px solid $border;
+        background-color: $muted;
+        color: $foreground;
+    }
+
+    /* Buttons */
+    .MuiButton-root {
+        border-radius: $radius;
+        font-weight: 500;
+        box-shadow: none;
+        transition: background-color $transition, color $transition, box-shadow $transition;
+    }
+
+    .MuiIconButton-root,
+    .paper-icon-button-light {
+        border-radius: $radius;
+    }
+
+    .MuiAppBar-root .MuiButton-root:not(.MuiButton-contained):hover {
+        background-color: $muted;
+    }
+
+    .emby-button:focus-visible,
+    .paper-icon-button-light:focus-visible,
+    .MuiButtonBase-root.Mui-focusVisible {
+        box-shadow: $ring;
+    }
+
+    .emby-button:not(.fab):not(.button-link) {
+        border-radius: $radius;
+        font-weight: 500;
+    }
+
+    .raised:not(.button-submit):not(.button-delete) {
+        border: 1px solid $border;
+        color: $foreground;
+
+        /* The base theme uses the primary color as background of focused buttons, which hides the light text */
+        &:focus {
+            background: #3f3f46;
+        }
+
+        &.show-focus:focus {
+            background: $foreground;
+            color: #18181b;
+        }
+    }
+
+    .raised.button-delete {
+        &:hover,
+        &:focus {
+            background: #b91c1c;
+            color: $foreground;
+        }
+    }
+
+    .fab:focus {
+        color: #18181b;
+    }
+
+    .emby-button.button-submit {
+        color: #18181b;
+        font-weight: 600;
+    }
+
+    .button-flat:hover {
+        color: $foreground;
+    }
+
+    /* Form controls */
+    .emby-input,
+    .emby-textarea,
+    .emby-select-withcolor,
+    .homeLibraryControl {
+        border: 1px solid $input-border;
+        border-radius: $radius;
+        transition: border-color $transition, box-shadow $transition;
+    }
+
+    .emby-input,
+    .emby-textarea {
+        padding: 0.55em 0.75em;
+        color: $foreground;
+    }
+
+    /* Keep the browser from painting autofilled fields light blue */
+    .emby-input:-webkit-autofill {
+        -webkit-text-fill-color: $foreground;
+        transition: background-color 9999s ease 9999s;
+    }
+
+    .homeLibraryControl {
+        background-color: #18181b;
+
+        &::placeholder {
+            color: #a1a1aa;
+        }
+    }
+
+    .emby-input:focus,
+    .emby-textarea:focus,
+    .emby-select-withcolor:focus,
+    .homeLibraryControl:focus-visible {
+        outline: none;
+        border-color: #a1a1aa !important;
+        box-shadow: $ring;
+    }
+
+    .MuiFilledInput-root {
+        border: 1px solid $input-border;
+        border-radius: $radius;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+
+        &.Mui-focused {
+            border-color: #a1a1aa;
+            box-shadow: $ring;
+        }
+    }
+
+    .checkboxOutline {
+        top: 0.45em;
+        width: 1.45em;
+        height: 1.45em;
+        border-width: 1px;
+        border-radius: 0.3rem;
+    }
+
+    .checkboxIcon {
+        color: #18181b;
+        font-size: 1.15em;
+    }
+
+    /* Sign in */
+    #loginPage .manualLoginForm,
+    #loginPage .readOnlyContent {
+        max-width: 24rem;
+    }
+
+    /* Cards */
+    .cardBox:not(.visualCardBox) .cardPadder,
+    .cardContent-shadow {
+        box-shadow: none;
+    }
+
+    .cardBox:not(.visualCardBox) .cardScalable {
+        border-radius: $radius-lg;
+
+        /* Drawn above the image, so posters with a dark edge stay visible on the dark background */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            border-radius: inherit;
+            box-shadow: inset 0 0 0 1px $border;
+            pointer-events: none;
+            transition: box-shadow $transition;
+        }
+    }
+
+    .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable::after {
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .visualCardBox,
+    .paperList {
+        border: 1px solid $border;
+        box-shadow: none;
+    }
+
+    .cardPadder .cardImageIcon,
+    .cardImageContainer .cardImageIcon {
+        color: #71717a;
+    }
+
+    .cardText-first {
+        padding-top: 0.5em;
+        color: $foreground;
+        font-weight: 500;
+    }
+
+    .cardText-secondary {
+        color: #a1a1aa;
+    }
+
+    .cardOverlayButtonIcon {
+        background-color: rgba(24, 24, 27, 0.85) !important;
+    }
+
+    .cardOverlayFab-primary {
+        border-radius: 50%;
+        background-color: $foreground;
+        box-shadow: $popover-shadow;
+
+        .cardOverlayButtonIcon {
+            background-color: transparent !important;
+            color: #18181b;
+        }
+    }
+
+    .itemSelectionPanel {
+        border-color: rgba(255, 255, 255, 0.35);
+        border-radius: $radius-lg;
+    }
+
+    .selectionCommandsPanel {
+        border-bottom: 1px solid $border;
+        background: #18181b;
+        color: $foreground !important;
+
+        .paper-icon-button-light:not(:disabled) {
+            color: $foreground;
+
+            &:hover,
+            &:focus {
+                background-color: $muted;
+            }
+        }
+    }
+
+    /* Indicators are neutral badges */
+    .countIndicator,
+    .playedIndicator,
+    .videoIndicator,
+    .mediaSourceIndicator {
+        box-sizing: border-box;
+        border: 1px solid $border;
+        background: rgba(9, 9, 11, 0.8);
+        color: $foreground;
+        box-shadow: none;
+    }
+
+    .indicatorIcon {
+        font-size: 1.15em;
+    }
+
+    .countIndicator {
+        width: auto;
+        min-width: 2em;
+        padding: 0 0.5em;
+        border-radius: 1em;
+    }
+
+    .itemProgressBar {
+        height: 0.25em;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Elements that use the Jellyfin blue regardless of the theme */
+    .mdl-slider {
+        color: $foreground;
+
+        &::-webkit-slider-thumb {
+            background: $foreground;
+        }
+
+        &::-moz-range-thumb {
+            background: $foreground;
+        }
+    }
+
+    .mdl-slider-background-flex {
+        height: 0.3em;
+        margin-top: -0.15em;
+        border-radius: 1em;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mdl-slider-background-upper {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear),
+    .sliderMarker.watched,
+    .playbackProgress > div,
+    .iconOsdProgressInner {
+        background-color: $foreground;
+    }
+
+    .sliderBubble {
+        border: 1px solid $border;
+        border-radius: $radius;
+        background: #18181b;
+    }
+
+    .mdl-spinner__layer {
+        border-color: $foreground;
+    }
+
+    .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer {
+        .mdl-switch__track {
+            background: #71717a;
+        }
+
+        .mdl-switch__thumb {
+            background: $foreground;
+        }
+    }
+
+    .mdl-radio__focus-circle {
+        background: $foreground;
+    }
+
+    .filterIndicator,
+    .filterButtonBubble,
+    .listItemIcon:not(.listItemIcon-transparent) {
+        background: $foreground;
+        color: #18181b;
+    }
+
+    .listItemImageButton:hover {
+        background: $muted;
+        color: $foreground;
+    }
+
+    .button-accent-flat {
+        color: $foreground !important;
+    }
+
+    /* Menus, dialogs and drawers */
+    .actionSheet,
+    .dialog:not(.dialog-fullscreen):not(.actionsheet-fullscreen),
+    .MuiMenu-paper,
+    .MuiPopover-paper,
+    .MuiDialog-paper {
+        border: 1px solid $border;
+        border-radius: $radius-lg !important;
+        background-color: #18181b;
+        background-image: none;
+        box-shadow: $popover-shadow;
+    }
+
+    /* These dialogs cover the whole screen here, see dialoghelper.scss */
+    @media all and (max-width: 80em), all and (max-height: 45em) {
+        .dialog.dialog-fullscreen-lowres:not(.dialog-fullscreen):not(.actionsheet-fullscreen) {
+            border: 0;
+            border-radius: 0 !important;
+            box-shadow: none;
+        }
+    }
+
+    .actionSheet .actionSheetContent {
+        padding: 0.35em !important;
+    }
+
+    .actionSheetMenuItem,
+    .MuiMenu-list .MuiMenuItem-root {
+        border-radius: 0.4rem;
+    }
+
+    .MuiMenu-list {
+        padding: 0.35em;
+    }
+
+    .actionSheetMenuItem:hover,
+    .actionSheetMenuItem:focus {
+        background-color: $muted;
+        color: $foreground;
+    }
+
+    .actionsheetMenuItemIcon {
+        color: #a1a1aa;
+        font-size: 1.25em;
+    }
+
+    .MuiDrawer-paper {
+        border-color: $border;
+        background-image: none;
+    }
+
+    .MuiDrawer-paper .MuiListItemButton-root {
+        margin: 0 0.5rem;
+        border-radius: $radius;
+    }
+
+    .MuiPaper-rounded:not(.MuiAlert-root) {
+        border-radius: $radius-lg;
+    }
+
+    .MuiCard-root {
+        border: 1px solid $border;
+        background-image: none;
+        box-shadow: none;
+    }
+
+    .toast {
+        border: 1px solid $border;
+        border-radius: $radius;
+        box-shadow: $popover-shadow;
+    }
+
+    /* Item details */
+    .mainDetailButtons .btnPlay {
+        margin-right: 0.5em;
+        background-color: $foreground;
+        color: #18181b;
+
+        &:hover {
+            background-color: #d4d4d8;
+            color: #18181b;
+        }
+    }
+
+    .detailRibbon {
+        background: rgba(9, 9, 11, 0.8);
+    }
+
+    &.layout-tv .detailRibbon {
+        background: none;
+    }
+
+    .mediaInfoText {
+        border-color: $input-border;
+        border-radius: 0.375rem;
+    }
+}
