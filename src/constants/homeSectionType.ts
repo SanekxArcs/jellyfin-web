@@ -10,7 +10,9 @@ export enum HomeSectionType {
     LatestMedia = 'latestmedia',
     NextUp = 'nextup',
     LiveTv = 'livetv',
-    ResumeBook = 'resumebook'
+    ResumeBook = 'resumebook',
+    /** Client only: the server does not know this section, so it must not be saved as a preference. */
+    LibraryContents = 'librarycontents'
 }
 
 // NOTE: This needs to match the server defaults

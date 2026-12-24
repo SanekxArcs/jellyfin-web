@@ -27,3 +27,48 @@
     text-overflow: ellipsis;
     overflow: hidden;
 }
+
+.homeLibraryHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em 1.5em;
+    margin-bottom: 0.75em;
+}
+
+.homeLibraryTools {
+    display: flex;
+    flex: 0 1 30em;
+    gap: 0.5em;
+
+    @media all and (max-width: 40em) {
+        flex-basis: 100%;
+    }
+}
+
+.homeLibraryControl {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 2.75em;
+    padding: 0 0.9em;
+    border: 1px solid var(--jf-palette-divider);
+    border-radius: 0.4em;
+    background-color: var(--jf-palette-background-paper);
+    color: var(--jf-palette-text-primary);
+    font: inherit;
+
+    &:focus-visible {
+        outline: 2px solid var(--jf-palette-primary-main);
+        outline-offset: 1px;
+    }
+}
+
+.homeLibraryFilter {
+    flex: 1 1 auto;
+}
+
+.homeLibrarySort {
+    flex: 0 1 auto;
+    cursor: pointer;
+}
